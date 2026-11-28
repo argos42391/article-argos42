@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Bénévoles — ARGOS 42</title>
+  <title>Studio Création — ARGOS 42</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -11,16 +11,13 @@
     :root {
       --caramel: #a4470e;
       --caramel-dark: #823608;
-      --vermillon: #e5622e;
       --beige: #e2d6c5;
       --discret: #f7f4f2;
       --chocolat: #372612;
       --chocolat-soft: #6b533b;
       --radius: 16px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Roboto', sans-serif;
       background: var(--discret);
@@ -28,109 +25,47 @@
       padding: 24px 16px 60px;
       line-height: 1.5;
     }
-
-    .wrap { max-width: 880px; margin: 0 auto; }
-
-    /* Écran de verrouillage */
-    .lock-box {
-      max-width: 440px;
-      margin: 60px auto;
-      background: #fff;
-      border: 2px solid var(--caramel);
-      border-radius: var(--radius);
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(55, 38, 18, 0.08);
-    }
-
-    .lock-box h1 {
-      font-family: 'Kaushan Script', cursive;
-      font-size: 2rem;
-      font-weight: 400;
-      color: var(--caramel);
-      margin-bottom: 8px;
-    }
-
-    /* En-tête */
+    .wrap { max-width: 860px; margin: 0 auto; }
     header {
       background: #fff;
       border: 2px solid var(--caramel);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px 24px;
       margin-bottom: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
       box-shadow: 0 6px 20px rgba(55, 38, 18, 0.05);
     }
-
     header h1 {
       font-family: 'Kaushan Script', cursive;
       font-size: 2rem;
       font-weight: 400;
       color: var(--caramel);
     }
-
     .sub { font-size: 0.92rem; color: var(--chocolat-soft); margin-top: 4px; }
 
-    .badge {
-      background: var(--beige);
-      color: var(--caramel);
-      border: 1px solid var(--caramel);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 50px;
-      text-transform: uppercase;
-    }
-
-    /* Onglets */
-    .tabs {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
     .tab-btn {
       cursor: pointer;
       border: 1.5px solid var(--caramel);
       background: #fff;
       color: var(--chocolat);
-      font-family: 'Roboto', sans-serif;
       font-weight: 700;
       padding: 10px 18px;
       border-radius: 50px;
       font-size: 0.9rem;
-      transition: all 0.15s;
     }
-
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--caramel);
-      color: #fff;
-    }
+    .tab-btn.active, .tab-btn:hover { background: var(--caramel); color: #fff; }
 
     .card {
       background: #fff;
       border: 1.5px solid var(--beige);
       border-radius: var(--radius);
       padding: 24px;
-      box-shadow: 0 4px 14px rgba(55, 38, 18, 0.04);
     }
-
     .panel { display: none; }
     .panel.active { display: block; }
 
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin: 12px 0 4px;
-    }
-
-    input[type="text"], input[type="password"], textarea, select {
+    label { display: block; font-weight: 700; font-size: 0.88rem; margin: 12px 0 4px; }
+    input[type="text"], textarea, select {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid var(--beige);
@@ -140,12 +75,7 @@
       background: var(--discret);
       color: var(--chocolat);
     }
-
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--caramel);
-      background: #fff;
-    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--caramel); background: #fff; }
 
     .q-block {
       background: var(--discret);
@@ -154,7 +84,6 @@
       padding: 16px;
       margin-top: 14px;
     }
-
     .q-header {
       display: flex;
       justify-content: space-between;
@@ -163,7 +92,6 @@
       color: var(--caramel);
       margin-bottom: 6px;
     }
-
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
@@ -172,7 +100,6 @@
       border: none;
       background: var(--caramel);
       color: #fff;
-      font-family: 'Roboto', sans-serif;
       font-weight: 700;
       padding: 12px 20px;
       border-radius: 50px;
@@ -181,227 +108,157 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: background 0.15s;
     }
-
     .btn:hover { background: var(--caramel-dark); }
-
-    .btn-sec {
-      background: #fff;
-      color: var(--caramel);
-      border: 1.5px solid var(--caramel);
-    }
-
+    .btn-sec { background: #fff; color: var(--caramel); border: 1.5px solid var(--caramel); }
     .btn-sec:hover { background: var(--beige); }
+    .btn-del { background: transparent; color: #b02a1e; border: none; cursor: pointer; font-size: 0.82rem; font-weight: 700; }
 
-    .btn-del {
-      background: transparent;
-      color: #b02a1e;
-      border: none;
-      cursor: pointer;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .notice {
-      margin-top: 16px;
+    .result-box {
+      margin-top: 18px;
       background: #eef7f0;
       border: 1.5px solid #2e6f40;
       color: #1f4e2c;
       border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
+      padding: 16px;
       display: none;
     }
-
-    .preview-box {
-      margin-top: 20px;
-      border-top: 2px dashed var(--beige);
-      padding-top: 18px;
-      display: none;
-    }
-
-    .preview-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--chocolat-soft);
-      margin-bottom: 10px;
-    }
-
-    iframe.preview-frame {
+    .code-copy {
       width: 100%;
-      border: 1.5px solid var(--beige);
-      border-radius: 14px;
+      margin-top: 8px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 0.8rem;
       background: #fff;
+      border: 1px solid #2e6f40;
+      border-radius: 8px;
+      color: var(--chocolat);
     }
-
-    @media (max-width: 680px) {
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
-    }
+    .preview-box { margin-top: 20px; border-top: 2px dashed var(--beige); padding-top: 16px; display: none; }
+    iframe.preview-frame { width: 100%; border: 1.5px solid var(--beige); border-radius: 14px; background: #fff; }
+    @media (max-width: 680px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+<div class="wrap">
+  <header>
+    <h1>Studio Création — ARGOS 42</h1>
+    <p class="sub">Créez votre module ci-dessous sans aucune connaissance technique.</p>
+  </header>
 
-  <!-- ÉCRAN MOT DE PASSE ÉQUIPE -->
-  <div id="lockScreen" class="lock-box">
-    <span class="badge" style="margin-bottom:10px;display:inline-block;">🔒 Espace Bénévoles</span>
-    <h1>Studio ARGOS 42</h1>
-    <p style="font-size:0.9rem;color:var(--chocolat-soft);margin-bottom:16px;">Entrez le code d'équipe pour créer des modules pour le site.</p>
-    <input type="password" id="passInput" placeholder="Code d'accès..." onkeydown="if(event.key==='Enter') unlock()" />
-    <button type="button" class="btn" style="width:100%;justify-content:center;" onclick="unlock()">Accéder au studio</button>
-    <p id="passError" style="color:#b02a1e;font-size:0.85rem;margin-top:10px;display:none;">Code incorrect.</p>
+  <div class="tabs">
+    <button type="button" class="tab-btn active" onclick="switchTab('quiz', this)">🧠 1. Quiz éducatif</button>
+    <button type="button" class="tab-btn" onclick="switchTab('cartes', this)">🗂️ 2. Bloc 3 Cartes (Direct WordPress)</button>
+    <button type="button" class="tab-btn" onclick="switchTab('decodeur', this)">🔍 3. Décodeur « Idée reçue vs Réalité »</button>
   </div>
 
-  <!-- STUDIO PRINCIPAL -->
-  <div id="studio" class="wrap" style="display:none;">
-    <header>
-      <div>
-        <h1>Studio Création — ARGOS 42</h1>
-        <p class="sub">Remplissez les cases, prévisualisez le rendu, puis copiez ou téléchargez votre module prêt à l'emploi.</p>
-      </div>
-      <span class="badge">🐾 Charte ARGOS 42 intégrée</span>
-    </header>
+  <div class="card">
 
-    <div class="tabs">
-      <button type="button" class="tab-btn active" onclick="switchTab('quiz', this)">🧠 1. Quiz éducatif</button>
-      <button type="button" class="tab-btn" onclick="switchTab('cartes', this)">🗂️ 2. Bloc 3 Cartes (Direct WordPress)</button>
-      <button type="button" class="tab-btn" onclick="switchTab('decodeur', this)">🔍 3. Décodeur « Idée reçue vs Réalité »</button>
+    <!-- 1. QUIZ -->
+    <div id="panel-quiz" class="panel active">
+      <div class="grid-2">
+        <div>
+          <label>Titre du quiz</label>
+          <input type="text" id="q-title" placeholder="Ex : Connaissez-vous les besoins du lapin ?" />
+        </div>
+        <div>
+          <label>Nom du fichier (sans espaces ni accents)</label>
+          <input type="text" id="q-slug" placeholder="Ex : quiz-besoins-lapin" />
+        </div>
+      </div>
+      <div id="questions-container"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sec" onclick="addQuestion()">➕ Ajouter une question</button>
+        <button type="button" class="btn btn-sec" onclick="previewQuiz()">👁️ Tester</button>
+        <button type="button" class="btn" onclick="downloadQuiz()">📥 1. Télécharger &amp; obtenir le code WordPress</button>
+      </div>
+
+      <div class="result-box" id="res-quiz">
+        <strong>✅ Fichier téléchargé !</strong>
+        <p style="font-size:0.88rem;margin-top:4px;">1) Envoyez le fichier téléchargé à l'équipe web.<br>2) Copiez ce code et collez-le dans un bloc <strong>« HTML personnalisé »</strong> de votre article WordPress :</p>
+        <input type="text" class="code-copy" id="iframe-quiz-code" readonly onclick="this.select()" />
+        <button type="button" class="btn" style="margin-top:10px;padding:8px 16px;font-size:0.85rem;" onclick="copyInput('iframe-quiz-code', this)">📋 Copier ce code WordPress</button>
+      </div>
+
+      <div class="preview-box" id="prev-quiz-box">
+        <iframe id="prev-quiz-frame" class="preview-frame" height="460"></iframe>
+      </div>
     </div>
 
-    <div class="card">
-
-      <!-- ===================================== -->
-      <!-- ONGLET 1 : QUIZ INTERACTIF            -->
-      <!-- ===================================== -->
-      <div id="panel-quiz" class="panel active">
-        <div class="grid-2">
-          <div>
-            <label>Titre du quiz</label>
-            <input type="text" id="q-title" placeholder="Ex : Connaissez-vous les besoins du lapin ?" />
-          </div>
-          <div>
-            <label>Nom du fichier (sans espaces ni accents)</label>
-            <input type="text" id="q-slug" placeholder="Ex : quiz-besoins-lapin" />
-          </div>
+    <!-- 2. 3 CARTES -->
+    <div id="panel-cartes" class="panel">
+      <p style="font-size:0.9rem;color:var(--chocolat-soft);">Ce bloc se colle directement dans WordPress, rien à envoyer.</p>
+      <div class="grid-3" style="margin-top:10px;">
+        <div class="q-block">
+          <div class="q-header">Carte 1</div>
+          <label>Titre court</label>
+          <input type="text" id="c1-t" placeholder="Ex : Étape 1" />
+          <label>Phrase en gras</label>
+          <input type="text" id="c1-b" placeholder="Ex : Observez à distance" />
+          <label>Explication</label>
+          <textarea id="c1-p" rows="3" placeholder="Ex : Prenez des photos datées..."></textarea>
         </div>
-
-        <div id="questions-container"></div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-sec" onclick="addQuestion()">➕ Ajouter une question</button>
-          <button type="button" class="btn btn-sec" onclick="previewQuiz()">👁️ Tester mon quiz</button>
-          <button type="button" class="btn" onclick="downloadQuiz()">📥 Télécharger le fichier .html</button>
+        <div class="q-block">
+          <div class="q-header">Carte 2</div>
+          <label>Titre court</label>
+          <input type="text" id="c2-t" placeholder="Ex : Étape 2" />
+          <label>Phrase en gras</label>
+          <input type="text" id="c2-b" placeholder="Ex : Appelez le 17" />
+          <label>Explication</label>
+          <textarea id="c2-p" rows="3" placeholder="Ex : En cas de danger vital..."></textarea>
         </div>
-
-        <div class="notice" id="notice-quiz">
-          <strong>✅ Fichier téléchargé !</strong> Envoyez ce fichier <code>.html</code> au responsable web ARGOS 42 pour qu'il le dépose sur GitHub Pages.
-        </div>
-
-        <div class="preview-box" id="prev-quiz-box">
-          <div class="preview-label">Aperçu en direct de votre quiz :</div>
-          <iframe id="prev-quiz-frame" class="preview-frame" height="460"></iframe>
+        <div class="q-block">
+          <div class="q-header">Carte 3</div>
+          <label>Titre court</label>
+          <input type="text" id="c3-t" placeholder="Ex : Étape 3" />
+          <label>Phrase en gras</label>
+          <input type="text" id="c3-b" placeholder="Ex : Alertez ARGOS 42" />
+          <label>Explication</label>
+          <textarea id="c3-p" rows="3" placeholder="Ex : Transmettez-nous votre signalement..."></textarea>
         </div>
       </div>
-
-      <!-- ===================================== -->
-      <!-- ONGLET 2 : 3 CARTES WORDPRESS         -->
-      <!-- ===================================== -->
-      <div id="panel-cartes" class="panel">
-        <p style="font-size:0.9rem;color:var(--chocolat-soft);">Ce bloc utilise directement le style natif de votre site WordPress (aucun fichier GitHub nécessaire).</p>
-
-        <div class="grid-3" style="margin-top:10px;">
-          <div class="q-block">
-            <div class="q-header">Carte 1</div>
-            <label>Titre court</label>
-            <input type="text" id="c1-t" placeholder="Ex : Étape 1" />
-            <label>Phrase en gras</label>
-            <input type="text" id="c1-b" placeholder="Ex : Observez sans approcher" />
-            <label>Détail (1-2 phrases)</label>
-            <textarea id="c1-p" rows="3" placeholder="Ex : Notez l'heure, le lieu et prenez des photos à distance..."></textarea>
-          </div>
-          <div class="q-block">
-            <div class="q-header">Carte 2</div>
-            <label>Titre court</label>
-            <input type="text" id="c2-t" placeholder="Ex : Étape 2" />
-            <label>Phrase en gras</label>
-            <input type="text" id="c2-b" placeholder="Ex : Contactez les autorités" />
-            <label>Détail (1-2 phrases)</label>
-            <textarea id="c2-p" rows="3" placeholder="Ex : En cas de danger immédiat, composez le 17..."></textarea>
-          </div>
-          <div class="q-block">
-            <div class="q-header">Carte 3</div>
-            <label>Titre court</label>
-            <input type="text" id="c3-t" placeholder="Ex : Étape 3" />
-            <label>Phrase en gras</label>
-            <input type="text" id="c3-b" placeholder="Ex : Alertez ARGOS 42" />
-            <label>Détail (1-2 phrases)</label>
-            <textarea id="c3-p" rows="3" placeholder="Ex : Transmettez-nous votre dossier pour un suivi..."></textarea>
-          </div>
-        </div>
-
-        <button type="button" class="btn" onclick="copyCards()">📋 Copier le code pour WordPress</button>
-
-        <div class="notice" id="notice-cartes">
-          <strong>✅ Code copié !</strong> Dans votre article WordPress, ajoutez un bloc <strong>« HTML personnalisé »</strong> et faites <strong>Coller (Ctrl+V)</strong>.
-        </div>
+      <button type="button" class="btn" onclick="copyCards()">📋 Copier le code pour WordPress</button>
+      <div class="result-box" id="res-cartes">
+        <strong>✅ Code copié !</strong> Collez-le dans un bloc <strong>« HTML personnalisé »</strong> de votre article WordPress.
       </div>
-
-      <!-- ===================================== -->
-      <!-- ONGLET 3 : DÉCODEUR AVANT / APRÈS     -->
-      <!-- ===================================== -->
-      <div id="panel-decodeur" class="panel">
-        <div class="grid-2">
-          <div>
-            <label>Titre du décodeur</label>
-            <input type="text" id="d-title" placeholder="Ex : Idées reçues sur l'adoption en refuge" />
-          </div>
-          <div>
-            <label>Nom du fichier (sans espaces ni accents)</label>
-            <input type="text" id="d-slug" placeholder="Ex : decodeur-adoption-refuge" />
-          </div>
-        </div>
-
-        <div id="decoder-container"></div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-sec" onclick="addDecoderItem()">➕ Ajouter un bouton</button>
-          <button type="button" class="btn btn-sec" onclick="previewDecoder()">👁️ Tester mon décodeur</button>
-          <button type="button" class="btn" onclick="downloadDecoder()">📥 Télécharger le fichier .html</button>
-        </div>
-
-        <div class="notice" id="notice-decoder">
-          <strong>✅ Fichier téléchargé !</strong> Envoyez ce fichier <code>.html</code> au responsable web ARGOS 42 pour mise en ligne sur GitHub.
-        </div>
-
-        <div class="preview-box" id="prev-dec-box">
-          <div class="preview-label">Aperçu en direct de votre décodeur :</div>
-          <iframe id="prev-dec-frame" class="preview-frame" height="370"></iframe>
-        </div>
-      </div>
-
     </div>
+
+    <!-- 3. DÉCODEUR -->
+    <div id="panel-decodeur" class="panel">
+      <div class="grid-2">
+        <div>
+          <label>Titre du décodeur</label>
+          <input type="text" id="d-title" placeholder="Ex : Idées reçues sur les chats noirs" />
+        </div>
+        <div>
+          <label>Nom du fichier (sans espaces ni accents)</label>
+          <input type="text" id="d-slug" placeholder="Ex : decodeur-chats-noirs" />
+        </div>
+      </div>
+      <div id="decoder-container"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sec" onclick="addDecoderItem()">➕ Ajouter un bouton</button>
+        <button type="button" class="btn btn-sec" onclick="previewDecoder()">👁️ Tester</button>
+        <button type="button" class="btn" onclick="downloadDecoder()">📥 1. Télécharger &amp; obtenir le code WordPress</button>
+      </div>
+
+      <div class="result-box" id="res-dec">
+        <strong>✅ Fichier téléchargé !</strong>
+        <p style="font-size:0.88rem;margin-top:4px;">1) Envoyez le fichier téléchargé à l'équipe web.<br>2) Copiez ce code et collez-le dans un bloc <strong>« HTML personnalisé »</strong> de votre article WordPress :</p>
+        <input type="text" class="code-copy" id="iframe-dec-code" readonly onclick="this.select()" />
+        <button type="button" class="btn" style="margin-top:10px;padding:8px 16px;font-size:0.85rem;" onclick="copyInput('iframe-dec-code', this)">📋 Copier ce code WordPress</button>
+      </div>
+
+      <div class="preview-box" id="prev-dec-box">
+        <iframe id="prev-dec-frame" class="preview-frame" height="370"></iframe>
+      </div>
+    </div>
+
   </div>
+</div>
 
 <script>
-  // Mot de passe équipe (modifiable ici)
-  const TEAM_CODE = 'argos42';
-
-  if (sessionStorage.getItem('argos_unlocked') === '1') {
-    document.getElementById('lockScreen').style.display = 'none';
-    document.getElementById('studio').style.display = 'block';
-  }
-
-  function unlock() {
-    const val = document.getElementById('passInput').value.trim().toLowerCase();
-    if (val === TEAM_CODE) {
-      sessionStorage.setItem('argos_unlocked', '1');
-      document.getElementById('lockScreen').style.display = 'none';
-      document.getElementById('studio').style.display = 'block';
-    } else {
-      document.getElementById('passError').style.display = 'block';
-    }
-  }
+  const GITHUB_BASE = 'https://argos42391.github.io/article-argos42/';
 
   function switchTab(name, btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -414,21 +271,28 @@
     return (str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  /* --- ONGLET 2 : 3 CARTES --- */
+  function copyInput(id, btn) {
+    const el = document.getElementById(id);
+    el.select();
+    navigator.clipboard.writeText(el.value).then(() => {
+      const prev = btn.textContent;
+      btn.textContent = '✅ Copié !';
+      setTimeout(() => btn.textContent = prev, 1800);
+    });
+  }
+
   function copyCards() {
     const cards = [1, 2, 3].map(i => `  <div class="carte-claire" style="flex:1 1 200px;margin:0;align-items:flex-start;text-align:left;gap:8px">
     <p class="titre">${esc(document.getElementById('c'+i+'-t').value || 'Titre '+i)}</p>
     <p><strong>${esc(document.getElementById('c'+i+'-b').value || 'Point clé')}</strong></p>
     <p>${esc(document.getElementById('c'+i+'-p').value || 'Explication...')}</p>
   </div>`).join('\n');
-
     const html = `<div style="display:flex;flex-wrap:wrap;gap:16px;margin:24px 0 32px">\n${cards}\n</div>`;
     navigator.clipboard.writeText(html).then(() => {
-      document.getElementById('notice-cartes').style.display = 'block';
+      document.getElementById('res-cartes').style.display = 'block';
     });
   }
 
-  /* --- ONGLET 1 : QUIZ --- */
   let qCount = 0;
   function addQuestion() {
     qCount++;
@@ -442,18 +306,9 @@
       <label>Question</label>
       <input type="text" class="qi-text" placeholder="Ex : Un chat qui ronronne est-il toujours détendu ?" />
       <div class="grid-3">
-        <div>
-          <label>Réponse A</label>
-          <input type="text" class="qi-a" placeholder="Oui, toujours" />
-        </div>
-        <div>
-          <label>Réponse B</label>
-          <input type="text" class="qi-b" placeholder="Non, il peut aussi apaiser sa douleur" />
-        </div>
-        <div>
-          <label>Réponse C (optionnel)</label>
-          <input type="text" class="qi-c" placeholder="Seulement quand il dort" />
-        </div>
+        <div><label>Réponse A</label><input type="text" class="qi-a" placeholder="Oui, toujours" /></div>
+        <div><label>Réponse B</label><input type="text" class="qi-b" placeholder="Non, il peut aussi apaiser sa douleur" /></div>
+        <div><label>Réponse C (optionnel)</label><input type="text" class="qi-c" placeholder="Seulement quand il dort" /></div>
       </div>
       <div class="grid-2">
         <div>
@@ -465,11 +320,10 @@
           </select>
         </div>
         <div>
-          <label>Explication affichée après le clic</label>
-          <input type="text" class="qi-exp" placeholder="Le ronronnement libère des endorphines en cas de stress." />
+          <label>Explication après le clic</label>
+          <input type="text" class="qi-exp" placeholder="Le ronronnement libère des endorphines." />
         </div>
-      </div>
-    `;
+      </div>`;
     document.getElementById('questions-container').appendChild(div);
   }
 
@@ -477,7 +331,6 @@
     const title = document.getElementById('q-title').value.trim() || 'Quiz ARGOS 42';
     const blocks = document.querySelectorAll('#questions-container .q-block');
     const questions = [];
-
     blocks.forEach(b => {
       const q = b.querySelector('.qi-text').value.trim();
       const opts = [b.querySelector('.qi-a').value.trim(), b.querySelector('.qi-b').value.trim()];
@@ -485,64 +338,11 @@
       if (c) opts.push(c);
       const ans = parseInt(b.querySelector('.qi-good').value, 10);
       const exp = b.querySelector('.qi-exp').value.trim();
-      if (q && opts[0] && opts[1]) {
-        questions.push({ q, opts, ans: ans < opts.length ? ans : 0, exp });
-      }
+      if (q && opts[0] && opts[1]) questions.push({ q, opts, ans: ans < opts.length ? ans : 0, exp });
     });
+    if (!questions.length) return null;
 
-    if (questions.length === 0) return null;
-
-    return `<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${esc(title)} — ARGOS 42</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://argos42391.github.io/article-argos42/argos-quiz.css">
-</head>
-<body>
-  <div class="quiz-container" id="quiz"></div>
-  <script>
-    const quizTitle = ${JSON.stringify(title)};
-    const questions = ${JSON.stringify(questions)};
-    let current = 0, score = 0;
-
-    function render() {
-      const box = document.getElementById('quiz');
-      if (current >= questions.length) {
-        box.innerHTML = '<h2>' + quizTitle + '</h2><p style="margin:14px 0;">Votre score : <strong>' + score + ' / ' + questions.length + '</strong></p><button class="btn-next" onclick="current=0;score=0;render()">Recommencer le quiz</button>';
-        return;
-      }
-      const item = questions[current];
-      box.innerHTML = '<div class="quiz-header"><span class="badge">Question ' + (current + 1) + ' / ' + questions.length + '</span><h2>' + quizTitle + '</h2></div>' +
-        '<p class="question-text"><strong>' + item.q + '</strong></p>' +
-        '<div class="options">' + item.opts.map((o, idx) => '<button class="option-btn" onclick="answer(' + idx + ', this)">' + o + '</button>').join('') + '</div>' +
-        '<div id="feedback" class="feedback" style="display:none;margin-top:12px;"></div>';
-    }
-
-    function answer(idx, btn) {
-      const item = questions[current];
-      document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
-      const fb = document.getElementById('feedback');
-      if (idx === item.ans) {
-        score++;
-        btn.classList.add('correct');
-        fb.innerHTML = '<strong>✅ Bonne réponse !</strong> ' + item.exp;
-      } else {
-        btn.classList.add('wrong');
-        document.querySelectorAll('.option-btn')[item.ans].classList.add('correct');
-        fb.innerHTML = '<strong>❌ Pas tout à fait.</strong> ' + item.exp;
-      }
-      fb.innerHTML += '<br><button class="btn-next" style="margin-top:10px;" onclick="current++;render()">Question suivante →</button>';
-      fb.style.display = 'block';
-    }
-    render();
-  <\/script>
-</body>
-</html>`;
+    return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${esc(title)}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="${GITHUB_BASE}argos-quiz.css"></head><body><div class="quiz-container" id="quiz"></div><script>const quizTitle=${JSON.stringify(title)};const questions=${JSON.stringify(questions)};let current=0,score=0;function render(){const box=document.getElementById('quiz');if(current>=questions.length){box.innerHTML='<h2>'+quizTitle+'</h2><p style="margin:14px 0;">Votre score : <strong>'+score+' / '+questions.length+'</strong></p><button class="btn-next" onclick="current=0;score=0;render()">Recommencer</button>';return;}const item=questions[current];box.innerHTML='<div class="quiz-header"><span class="badge">Question '+(current+1)+' / '+questions.length+'</span><h2>'+quizTitle+'</h2></div><p class="question-text"><strong>'+item.q+'</strong></p><div class="options">'+item.opts.map((o,idx)=>'<button class="option-btn" onclick="answer('+idx+', this)">'+o+'</button>').join('')+'</div><div id="feedback" class="feedback" style="display:none;margin-top:12px;"></div>';}function answer(idx,btn){const item=questions[current];document.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);const fb=document.getElementById('feedback');if(idx===item.ans){score++;btn.classList.add('correct');fb.innerHTML='<strong>✅ Bonne réponse !</strong> '+item.exp;}else{btn.classList.add('wrong');document.querySelectorAll('.option-btn')[item.ans].classList.add('correct');fb.innerHTML='<strong>❌ Pas tout à fait.</strong> '+item.exp;}fb.innerHTML+='<br><button class="btn-next" style="margin-top:10px;" onclick="current++;render()">Question suivante →</button>';fb.style.display='block';}render();<\/script></body></html>`;
   }
 
   function previewQuiz() {
@@ -556,11 +356,12 @@
     const html = buildQuizHTML();
     if (!html) return alert('Remplissez au moins une question et deux réponses.');
     const slug = (document.getElementById('q-slug').value.trim() || 'quiz-argos42').replace(/[^a-z0-9-_]/gi, '-').toLowerCase();
-    triggerDownload(html, slug + '.html');
-    document.getElementById('notice-quiz').style.display = 'block';
+    const filename = slug + '.html';
+    triggerDownload(html, filename);
+    document.getElementById('iframe-quiz-code').value = `<div style="max-width:750px;margin:24px auto;text-align:center;"><iframe src="${GITHUB_BASE}${filename}" width="100%" height="520" frameborder="0"></iframe></div>`;
+    document.getElementById('res-quiz').style.display = 'block';
   }
 
-  /* --- ONGLET 3 : DÉCODEUR --- */
   let dCount = 0;
   function addDecoderItem() {
     dCount++;
@@ -571,19 +372,12 @@
         <span>Bouton ${dCount}</span>
         ${dCount > 1 ? `<button type="button" class="btn-del" onclick="this.parentElement.parentElement.remove()">Supprimer</button>` : ''}
       </div>
-      <label>Texte du bouton cliquable</label>
-      <input type="text" class="di-btn" placeholder="Ex : 🐕 « Un chien de refuge est traumatisé »" />
+      <label>Texte du bouton</label>
+      <input type="text" class="di-btn" placeholder="Ex : 🐈 « Les chats noirs portent malheur »" />
       <div class="grid-2">
-        <div>
-          <label>Colonne gauche (Idée reçue / Ce qu'on croit)</label>
-          <textarea class="di-left" rows="2" placeholder="Ex : On pense souvent qu'ils ont tous un passé difficile..."></textarea>
-        </div>
-        <div>
-          <label>Colonne droite (La réalité ARGOS 42)</label>
-          <textarea class="di-right" rows="2" placeholder="Ex : La majorité des abandons sont liés à un déménagement ou un manque de temps..."></textarea>
-        </div>
-      </div>
-    `;
+        <div><label>Colonne gauche (Idée reçue)</label><textarea class="di-left" rows="2"></textarea></div>
+        <div><label>Colonne droite (La réalité)</label><textarea class="di-right" rows="2"></textarea></div>
+      </div>`;
     document.getElementById('decoder-container').appendChild(div);
   }
 
@@ -591,64 +385,15 @@
     const title = document.getElementById('d-title').value.trim() || 'Décryptage ARGOS 42';
     const blocks = document.querySelectorAll('#decoder-container .q-block');
     const items = [];
-
     blocks.forEach(b => {
       const btn = b.querySelector('.di-btn').value.trim();
       const left = b.querySelector('.di-left').value.trim();
       const right = b.querySelector('.di-right').value.trim();
       if (btn && left && right) items.push({ btn, left, right });
     });
+    if (!items.length) return null;
 
-    if (items.length === 0) return null;
-
-    return `<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${esc(title)} — ARGOS 42</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
-    :root { --caramel:#a4470e; --beige:#e2d6c5; --discret:#f7f4f2; --chocolat:#372612; --soft:#6b533b; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Roboto',sans-serif; background:transparent; color:var(--chocolat); padding:8px; }
-    .box { max-width:720px; margin:0 auto; background:var(--discret); border:2px solid var(--caramel); border-radius:16px; padding:22px; }
-    h2 { font-family:'Kaushan Script',cursive; font-size:1.7rem; font-weight:400; color:var(--caramel); margin-bottom:12px; }
-    .btns { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-    .btn { cursor:pointer; border:1.5px solid var(--caramel); background:#fff; color:var(--chocolat); font-weight:700; font-size:0.85rem; padding:8px 14px; border-radius:50px; }
-    .btn.active, .btn:hover { background:var(--caramel); color:#fff; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .col { background:#fff; border:1.5px solid var(--beige); border-radius:12px; padding:15px; }
-    .col.truth { border-color:var(--caramel); background:#fffaf7; }
-    .tag { font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--soft); margin-bottom:6px; }
-    .col.truth .tag { color:var(--caramel); }
-    p { font-size:0.9rem; line-height:1.45; }
-    @media (max-width:540px) { .grid { grid-template-columns:1fr; } }
-  </style>
-</head>
-<body>
-<div class="box">
-  <h2>${esc(title)}</h2>
-  <div class="btns" id="btns"></div>
-  <div class="grid">
-    <div class="col"><div class="tag">💬 Idée reçue</div><p id="leftTxt"></p></div>
-    <div class="col truth"><div class="tag">🐾 La réalité</div><p id="rightTxt"></p></div>
-  </div>
-</div>
-<script>
-  const items = ${JSON.stringify(items)};
-  function show(i) {
-    document.querySelectorAll('.btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
-    document.getElementById('leftTxt').textContent = items[i].left;
-    document.getElementById('rightTxt').textContent = items[i].right;
-  }
-  document.getElementById('btns').innerHTML = items.map((it, i) => '<button class="btn" onclick="show(' + i + ')">' + it.btn + '</button>').join('');
-  show(0);
-<\/script>
-</body>
-</html>`;
+    return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${esc(title)}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{--caramel:#a4470e;--beige:#e2d6c5;--discret:#f7f4f2;--chocolat:#372612;--soft:#6b533b;}*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Roboto',sans-serif;background:transparent;color:var(--chocolat);padding:8px;}.box{max-width:720px;margin:0 auto;background:var(--discret);border:2px solid var(--caramel);border-radius:16px;padding:22px;}h2{font-family:'Kaushan Script',cursive;font-size:1.7rem;font-weight:400;color:var(--caramel);margin-bottom:12px;}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}.btn{cursor:pointer;border:1.5px solid var(--caramel);background:#fff;color:var(--chocolat);font-weight:700;font-size:0.85rem;padding:8px 14px;border-radius:50px;}.btn.active,.btn:hover{background:var(--caramel);color:#fff;}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}.col{background:#fff;border:1.5px solid var(--beige);border-radius:12px;padding:15px;}.col.truth{border-color:var(--caramel);background:#fffaf7;}.tag{font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--soft);margin-bottom:6px;}.col.truth .tag{color:var(--caramel);}p{font-size:0.9rem;line-height:1.45;}@media(max-width:540px){.grid{grid-template-columns:1fr;}}</style></head><body><div class="box"><h2>${esc(title)}</h2><div class="btns" id="btns"></div><div class="grid"><div class="col"><div class="tag">💬 Idée reçue</div><p id="leftTxt"></p></div><div class="col truth"><div class="tag">🐾 La réalité</div><p id="rightTxt"></p></div></div></div><script>const items=${JSON.stringify(items)};function show(i){document.querySelectorAll('.btn').forEach((b,idx)=>b.classList.toggle('active',idx===i));document.getElementById('leftTxt').textContent=items[i].left;document.getElementById('rightTxt').textContent=items[i].right;}document.getElementById('btns').innerHTML=items.map((it,i)=>'<button class="btn" onclick="show('+i+')">'+it.btn+'</button>').join('');show(0);<\/script></body></html>`;
   }
 
   function previewDecoder() {
@@ -662,8 +407,10 @@
     const html = buildDecoderHTML();
     if (!html) return alert('Remplissez au moins un bouton et ses deux colonnes.');
     const slug = (document.getElementById('d-slug').value.trim() || 'decodeur-argos42').replace(/[^a-z0-9-_]/gi, '-').toLowerCase();
-    triggerDownload(html, slug + '.html');
-    document.getElementById('notice-decoder').style.display = 'block';
+    const filename = slug + '.html';
+    triggerDownload(html, filename);
+    document.getElementById('iframe-dec-code').value = `<div style="max-width:750px;margin:24px auto;text-align:center;"><iframe src="${GITHUB_BASE}${filename}" width="100%" height="360" frameborder="0"></iframe></div>`;
+    document.getElementById('res-dec').style.display = 'block';
   }
 
   function triggerDownload(content, filename) {
