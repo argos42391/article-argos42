@@ -391,7 +391,7 @@
           </div>
           <div>
             <label for="cp">Code postal *</label>
-            <input type="text" id="cp" name="cp" required placeholder="Ex. 42000" autocomplete="postal-code" inputmode="numeric">
+            <input type="text" id="cp" name="cp" required placeholder="Ex. 75016" autocomplete="postal-code" inputmode="numeric">
           </div>
         </div>
       </fieldset>
@@ -453,33 +453,63 @@
 
   // --- COMPTEUR EN DIRECT ---
   const COUNTER_URL = "https://api.counterapi.dev/v1/argos42-campagnes/loi-2021-5ans";
+  const STORAGE_CACHE_KEY = "argos_loi2021_dernier_total";
+  const STORAGE_SESSION_KEY = "argos_loi2021_session_compte";
   const compteurEl = document.getElementById('compteur-val');
+  let totalActuel = COMPTEUR_BASE;
+
+  function lireDernierTotalLocal() {
+    try {
+      const saved = Number(localStorage.getItem(STORAGE_CACHE_KEY));
+      return Number.isFinite(saved) && saved >= COMPTEUR_BASE ? saved : COMPTEUR_BASE;
+    } catch (e) {
+      return COMPTEUR_BASE;
+    }
+  }
+
+  function enregistrerTotalLocal(val) {
+    try {
+      localStorage.setItem(STORAGE_CACHE_KEY, String(val));
+    } catch (e) {}
+  }
+
+  function afficherTotal(val) {
+    totalActuel = Math.max(0, Number(val) || 0);
+    compteurEl.textContent = totalActuel.toLocaleString('fr-FR');
+    enregistrerTotalLocal(totalActuel);
+  }
 
   function formaterTotal(valeurApi) {
-    return ((Number(valeurApi) || 0) + COMPTEUR_BASE).toLocaleString('fr-FR');
+    return (Number(valeurApi) || 0) + COMPTEUR_BASE;
   }
 
   async function chargerCompteur() {
+    afficherTotal(lireDernierTotalLocal());
     try {
       const res = await fetch(COUNTER_URL, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      compteurEl.textContent = formaterTotal(data.count);
+      afficherTotal(formaterTotal(data.count));
     } catch (e) {
-      compteurEl.textContent = COMPTEUR_BASE > 0 ? COMPTEUR_BASE.toLocaleString('fr-FR') : "0";
+      // Si bloqué par un anti-pistage/bloqueur, on garde la dernière valeur connue localement
     }
   }
 
   async function incrementerCompteur() {
-    if (sessionStorage.getItem('argos_loi2021_session_compte') === '1') return;
     try {
-      const res = await fetch(`${COUNTER_URL}/up`, { cache: 'no-store' });
+      if (sessionStorage.getItem(STORAGE_SESSION_KEY) === '1') return;
+    } catch (e) {}
+
+    try {
+      const res = await fetch(`${COUNTER_URL}/up`, { cache: 'no-store', keepalive: true });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      compteurEl.textContent = formaterTotal(data.count);
-      sessionStorage.setItem('argos_loi2021_session_compte', '1');
+      afficherTotal(formaterTotal(data.count));
+      try { sessionStorage.setItem(STORAGE_SESSION_KEY, '1'); } catch (e) {}
     } catch (e) {
-      // Silencieux pour ne pas perturber l'envoi du courriel
+      // Secours local : si l'API est bloquée côté client, on met au moins à jour l'affichage de la session
+      afficherTotal(totalActuel + 1);
+      try { sessionStorage.setItem(STORAGE_SESSION_KEY, '1'); } catch (err) {}
     }
   }
 
