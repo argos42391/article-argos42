@@ -422,7 +422,7 @@
       </div>
 
       <p class="recipients-info">
-        Destinataires : <strong>Matignon</strong> et <strong>Ministère de l'Agriculture</strong> (copie cachée à ARGOS 42 pour le suivi).
+        Destinataires : <strong>Matignon</strong> et <strong>Ministère de l'Agriculture</strong> 
       </p>
     </form>
 
@@ -495,21 +495,15 @@
     }
   }
 
-  async function incrementerCompteur() {
-    try {
-      if (sessionStorage.getItem(STORAGE_SESSION_KEY) === '1') return;
-    } catch (e) {}
-
+ async function incrementerCompteur() {
     try {
       const res = await fetch(`${COUNTER_URL}/up`, { cache: 'no-store', keepalive: true });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       afficherTotal(formaterTotal(data.count));
-      try { sessionStorage.setItem(STORAGE_SESSION_KEY, '1'); } catch (e) {}
     } catch (e) {
-      // Secours local : si l'API est bloquée côté client, on met au moins à jour l'affichage de la session
+      // Secours local : si l'API est bloquée côté client, on met au moins à jour l'affichage
       afficherTotal(totalActuel + 1);
-      try { sessionStorage.setItem(STORAGE_SESSION_KEY, '1'); } catch (err) {}
     }
   }
 
@@ -640,7 +634,7 @@ Je vous prie d'agréer l'expression de ma haute considération.`;
       feedbackBox.innerHTML = `<strong>📋 Texte et destinataires copiés !</strong> Ouvrez votre webmail (Gmail, Orange, Yahoo, Outlook…), créez un nouveau message et collez le contenu (Ctrl+V ou Cmd+V).`;
     }).catch(() => {
       feedbackBox.style.display = 'block';
-      feedbackBox.innerHTML = `<strong>ℹ️ Copiez manuellement le texte ci-dessus</strong> et envoyez-le à : <code>${DESTINATAIRES}</code> (CCI : <code>${CCI_ARGOS}</code>).`;
+      feedbackBox.innerHTML = `<strong>ℹ️ Copiez manuellement le texte ci-dessus</strong> et envoyez-le à : <code>${DESTINATAIRES}</code>.`;
     });
   });
 </script>
