@@ -422,7 +422,7 @@
       </div>
 
       <p class="recipients-info">
-        Destinataires : <strong>Matignon</strong> et <strong>Ministère de l'Agriculture</strong> 
+        Destinataires : <strong>Matignon</strong> et <strong>Ministère de l'Agriculture</strong>
       </p>
     </form>
 
@@ -430,15 +430,15 @@
   </main>
 </div>
 
-<iframe name="brevo-target" style="display:none;" title="Envoi newsletter"></iframe>
+<iframe name="brevo-target" id="brevo-target" style="display:none;" title="Envoi newsletter"></iframe>
 <form id="brevo-hidden-form" action="https://515fee98.sibforms.com/serve/MUIFAIw6dIpsu50hOEsgdJNeNknvYRIDy4uRMIvaW6CycTZYKuPOAMUq1VJn0XEawujbFqWp-zRkGgzydV0-ONCzc23h3g3M9xct62EFeSyNj-LX7fz6FVJVKg4SVVED6TkfezR1ZZe6W-1D7vw2Tt8-N70p361OW46dz9H4gsTzLMeYuGAVXs-54lb3Hpe3kfx2Vo6Z132neUpp" method="POST" target="brevo-target" style="display:none;">
-  <input type="email" name="EMAIL" id="brevo-email">
   <input type="text" name="PRENOM" id="brevo-prenom">
   <input type="text" name="NOM" id="brevo-nom">
-  <input type="text" name="CODE_POSTAL" id="brevo-cp">
-  <input type="hidden" name="OPT_IN" value="1">
-  <input type="hidden" name="email_address_check" value="">
+  <input type="email" name="EMAIL" id="brevo-email">
+  <input type="checkbox" name="OPT_IN" id="brevo-optin" value="1">
+  <input type="text" name="email_address_check" value="">
   <input type="hidden" name="locale" value="fr">
+  <input type="hidden" name="html_type" value="simple">
 </form>
 
 <script>
@@ -490,19 +490,23 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       afficherTotal(formaterTotal(data.count));
-    } catch (e) {
-      // Si bloqué par un anti-pistage/bloqueur, on garde la dernière valeur connue localement
-    }
+    } catch (e) {}
   }
 
- async function incrementerCompteur() {
+  async function incrementerCompteur() {
+    try {
+      if (sessionStorage.getItem(STORAGE_SESSION_KEY) === '1') {
+        return;
+      }
+      sessionStorage.setItem(STORAGE_SESSION_KEY, '1');
+    } catch (e) {}
+
     try {
       const res = await fetch(`${COUNTER_URL}/up`, { cache: 'no-store', keepalive: true });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       afficherTotal(formaterTotal(data.count));
     } catch (e) {
-      // Secours local : si l'API est bloquée côté client, on met au moins à jour l'affichage
       afficherTotal(totalActuel + 1);
     }
   }
@@ -530,8 +534,15 @@ Je vous prie d'agréer l'expression de ma haute considération.`;
   const inputNom = document.getElementById('nom');
   const inputEmail = document.getElementById('email');
   const inputCp = document.getElementById('cp');
+  const inputOptin = document.getElementById('optin-brevo');
   const textarea = document.getElementById('corps-message');
   const feedbackBox = document.getElementById('feedback-box');
+
+  function afficherFeedback(html) {
+    feedbackBox.style.display = 'block';
+    feedbackBox.innerHTML = html;
+    feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
 
   function genererSignature() {
     const p = inputPrenom.value.trim();
@@ -572,15 +583,13 @@ Je vous prie d'agréer l'expression de ma haute considération.`;
     const message = textarea.value.trim();
 
     if (!prenom || !nom || !email || !cp || !message) {
-      feedbackBox.style.display = 'block';
-      feedbackBox.innerHTML = `<strong>⚠️ Champs requis :</strong> merci de renseigner votre prénom, votre nom, votre e-mail et votre code postal avant de poursuivre.`;
+      afficherFeedback(`<strong>⚠️ Champs requis :</strong> merci de renseigner votre prénom, votre nom, votre e-mail et votre code postal avant de poursuivre.`);
       return false;
     }
 
     const emailValide = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!emailValide) {
-      feedbackBox.style.display = 'block';
-      feedbackBox.innerHTML = `<strong>⚠️ Adresse e-mail invalide :</strong> merci de vérifier votre adresse e-mail.`;
+      afficherFeedback(`<strong>⚠️ Adresse e-mail invalide :</strong> merci de vérifier votre adresse e-mail.`);
       inputEmail.focus();
       return false;
     }
@@ -589,18 +598,34 @@ Je vous prie d'agréer l'expression de ma haute considération.`;
   }
 
   // --- INSCRIPTION BREVO ---
-  let dejaInscritBrevo = false;
+  let derniereCleInscriptionBrevo = "";
+
+  function reinitialiserEtatBrevo() {
+    derniereCleInscriptionBrevo = "";
+  }
+
+  inputEmail.addEventListener('input', reinitialiserEtatBrevo);
+  inputOptin.addEventListener('change', reinitialiserEtatBrevo);
+
   function inscrireBrevoSiCoche() {
-    const optin = document.getElementById('optin-brevo').checked;
+    const optin = inputOptin.checked;
     const email = inputEmail.value.trim();
-    if (optin && email && !dejaInscritBrevo) {
-      document.getElementById('brevo-email').value = email;
-      document.getElementById('brevo-prenom').value = inputPrenom.value.trim();
-      document.getElementById('brevo-nom').value = inputNom.value.trim();
-      document.getElementById('brevo-cp').value = inputCp.value.trim();
-      document.getElementById('brevo-hidden-form').submit();
-      dejaInscritBrevo = true;
-    }
+    const prenom = inputPrenom.value.trim();
+    const nom = inputNom.value.trim();
+
+    if (!optin || !email) return false;
+
+    const cleActuelle = `${email.toLowerCase()}|${prenom}|${nom}`;
+    if (cleActuelle === derniereCleInscriptionBrevo) return true;
+
+    document.getElementById('brevo-prenom').value = prenom;
+    document.getElementById('brevo-nom').value = nom;
+    document.getElementById('brevo-email').value = email;
+    document.getElementById('brevo-optin').checked = true;
+    document.getElementById('brevo-hidden-form').submit();
+
+    derniereCleInscriptionBrevo = cleActuelle;
+    return true;
   }
 
   // --- ENVOI E-MAIL ---
@@ -608,33 +633,41 @@ Je vous prie d'agréer l'expression de ma haute considération.`;
     e.preventDefault();
     if (!validerFormulaire()) return;
 
-    inscrireBrevoSiCoche();
+    const brevoLance = inscrireBrevoSiCoche();
     incrementerCompteur();
 
     const prenom = inputPrenom.value.trim();
     const corpsFinal = textarea.value.trim();
+    const noteBrevo = brevoLance
+      ? ` Votre demande d'inscription à la newsletter a également été transmise.`
+      : ``;
 
-    feedbackBox.style.display = 'block';
-    feedbackBox.innerHTML = `<strong>🐾 Merci ${prenom} !</strong> Votre messagerie va s'ouvrir avec votre courrier prêt à être envoyé. Si rien ne s'ouvre (webmail), cliquez sur <em>« Webmail ? Copier le texte et les destinataires »</em>. Vous pouvez aussi consulter le <a href="${LIEN_RAPPORT}" target="_blank" rel="noopener noreferrer">rapport d'observation complet</a>.`;
+    afficherFeedback(`<strong>🐾 Merci ${prenom} !</strong>${noteBrevo} Votre messagerie va s'ouvrir avec votre courrier prêt à être envoyé. Si rien ne s'ouvre (webmail), cliquez sur <em>« Webmail ? Copier le texte et les destinataires »</em>. Vous pouvez aussi consulter le <a href="${LIEN_RAPPORT}" target="_blank" rel="noopener noreferrer">rapport d'observation complet</a>.`);
 
-    window.location.href = `mailto:${DESTINATAIRES}?bcc=${CCI_ARGOS}&subject=${encodeURIComponent(SUJET_EMAIL)}&body=${encodeURIComponent(corpsFinal)}`;
+    const mailtoUrl = `mailto:${DESTINATAIRES}?bcc=${CCI_ARGOS}&subject=${encodeURIComponent(SUJET_EMAIL)}&body=${encodeURIComponent(corpsFinal)}`;
+
+    setTimeout(() => {
+      window.location.href = mailtoUrl;
+    }, brevoLance ? 180 : 0);
   });
 
   // --- COPIER DANS LE PRESSE-PAPIERS ---
   document.getElementById('copy-btn').addEventListener('click', function() {
     if (!validerFormulaire()) return;
 
-    inscrireBrevoSiCoche();
+    const brevoLance = inscrireBrevoSiCoche();
     incrementerCompteur();
+
+    const noteBrevo = brevoLance
+      ? ` Votre demande d'inscription à la newsletter a également été transmise.`
+      : ``;
 
     const aCopier = `À : ${DESTINATAIRES}\nCCI : ${CCI_ARGOS}\nObjet : ${SUJET_EMAIL}\n\n${textarea.value.trim()}`;
 
     navigator.clipboard.writeText(aCopier).then(() => {
-      feedbackBox.style.display = 'block';
-      feedbackBox.innerHTML = `<strong>📋 Texte et destinataires copiés !</strong> Ouvrez votre webmail (Gmail, Orange, Yahoo, Outlook…), créez un nouveau message et collez le contenu (Ctrl+V ou Cmd+V).`;
+      afficherFeedback(`<strong>📋 Texte et destinataires copiés !</strong>${noteBrevo} Ouvrez votre webmail (Gmail, Orange, Yahoo, Outlook…), créez un nouveau message et collez le contenu (Ctrl+V ou Cmd+V).`);
     }).catch(() => {
-      feedbackBox.style.display = 'block';
-      feedbackBox.innerHTML = `<strong>ℹ️ Copiez manuellement le texte ci-dessus</strong> et envoyez-le à : <code>${DESTINATAIRES}</code>.`;
+      afficherFeedback(`<strong>ℹ️ Copiez manuellement le texte ci-dessus</strong>${noteBrevo} et envoyez-le à : <code>${DESTINATAIRES}</code>.`);
     });
   });
 </script>
