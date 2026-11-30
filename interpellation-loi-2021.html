@@ -447,36 +447,18 @@
   const DESTINATAIRES = "cabinet-ministre@agriculture.gouv.fr,premier-ministre@cab.pm.gouv.fr";
   const CCI_ARGOS = "ael@association-argos42.com";
   const SUJET_EMAIL = "5 ans de la loi du 30 novembre 2021 : publions les bilans et donnons des moyens concrets";
-  const COMPTEUR_BASE = 12;
+  const COMPTEUR_BASE = 28;
 
   document.getElementById('link-rgpd').href = LIEN_CONFIDENTIALITE;
 
   // --- COMPTEUR EN DIRECT ---
   const COUNTER_URL = "https://api.counterapi.dev/v1/argos42-campagnes/loi-2021-5ans";
-  const STORAGE_CACHE_KEY = "argos_loi2021_dernier_total";
-  const STORAGE_SESSION_KEY = "argos_loi2021_session_compte";
   const compteurEl = document.getElementById('compteur-val');
   let totalActuel = COMPTEUR_BASE;
-
-  function lireDernierTotalLocal() {
-    try {
-      const saved = Number(localStorage.getItem(STORAGE_CACHE_KEY));
-      return Number.isFinite(saved) && saved >= COMPTEUR_BASE ? saved : COMPTEUR_BASE;
-    } catch (e) {
-      return COMPTEUR_BASE;
-    }
-  }
-
-  function enregistrerTotalLocal(val) {
-    try {
-      localStorage.setItem(STORAGE_CACHE_KEY, String(val));
-    } catch (e) {}
-  }
 
   function afficherTotal(val) {
     totalActuel = Math.max(0, Number(val) || 0);
     compteurEl.textContent = totalActuel.toLocaleString('fr-FR');
-    enregistrerTotalLocal(totalActuel);
   }
 
   function formaterTotal(valeurApi) {
@@ -484,7 +466,7 @@
   }
 
   async function chargerCompteur() {
-    afficherTotal(lireDernierTotalLocal());
+    afficherTotal(COMPTEUR_BASE);
     try {
       const res = await fetch(COUNTER_URL, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -494,21 +476,13 @@
   }
 
   async function incrementerCompteur() {
-    try {
-      if (sessionStorage.getItem(STORAGE_SESSION_KEY) === '1') {
-        return;
-      }
-      sessionStorage.setItem(STORAGE_SESSION_KEY, '1');
-    } catch (e) {}
-
+    afficherTotal(totalActuel + 1);
     try {
       const res = await fetch(`${COUNTER_URL}/up`, { cache: 'no-store', keepalive: true });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       afficherTotal(formaterTotal(data.count));
-    } catch (e) {
-      afficherTotal(totalActuel + 1);
-    }
+    } catch (e) {}
   }
 
   chargerCompteur();
@@ -598,15 +572,6 @@ Je vous prie d'agréer l'expression de ma haute considération.`;
   }
 
   // --- INSCRIPTION BREVO ---
-  let derniereCleInscriptionBrevo = "";
-
-  function reinitialiserEtatBrevo() {
-    derniereCleInscriptionBrevo = "";
-  }
-
-  inputEmail.addEventListener('input', reinitialiserEtatBrevo);
-  inputOptin.addEventListener('change', reinitialiserEtatBrevo);
-
   function inscrireBrevoSiCoche() {
     const optin = inputOptin.checked;
     const email = inputEmail.value.trim();
@@ -615,16 +580,12 @@ Je vous prie d'agréer l'expression de ma haute considération.`;
 
     if (!optin || !email) return false;
 
-    const cleActuelle = `${email.toLowerCase()}|${prenom}|${nom}`;
-    if (cleActuelle === derniereCleInscriptionBrevo) return true;
-
     document.getElementById('brevo-prenom').value = prenom;
     document.getElementById('brevo-nom').value = nom;
     document.getElementById('brevo-email').value = email;
     document.getElementById('brevo-optin').checked = true;
     document.getElementById('brevo-hidden-form').submit();
 
-    derniereCleInscriptionBrevo = cleActuelle;
     return true;
   }
 
