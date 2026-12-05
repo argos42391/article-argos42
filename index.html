@@ -16,7 +16,7 @@
       --chocolat: #372612;
       --chocolat-soft: #6b533b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Roboto', sans-serif;
       background: var(--discret);
@@ -165,6 +165,11 @@
       .replace(/[-_]/g, ' ');
   }
 
+  function formatTitle(filename) {
+    const clean = formatName(filename);
+    return clean.charAt(0).toUpperCase() + clean.slice(1);
+  }
+
   async function loadFiles() {
     const listEl = document.getElementById('list');
     try {
@@ -194,9 +199,10 @@
               <option value="340">Hauteur : Petit (340px)</option>
               <option value="520" selected>Hauteur : Moyen (520px)</option>
               <option value="620">Hauteur : Grand (620px)</option>
+              <option value="720">Hauteur : Très grand (720px)</option>
             </select>
             <button type="button" class="btn btn-copy" onclick="copyIframe('${file.name}', 'h-${i}', this)">📋 Copier le code</button>
-            <a href="${BASE_URL}${file.name}" target="_blank" class="btn btn-open">👁️ Voir</a>
+            <a href="${BASE_URL}${file.name}" target="_blank" rel="noopener noreferrer" class="btn btn-open">👁️ Voir</a>
           </div>
         </div>
       `).join('');
@@ -207,7 +213,8 @@
 
   function copyIframe(filename, selectId, btn) {
     const height = document.getElementById(selectId).value;
-    const snippet = `<div style="max-width:750px;margin:24px auto;text-align:center;"><iframe src="${BASE_URL}${filename}" width="100%" height="${height}" frameborder="0"></iframe></div>`;
+    const title = formatTitle(filename).replace(/"/g, '&quot;');
+    const snippet = `<div style="max-width:750px;margin:24px auto;text-align:center;"><iframe src="${BASE_URL}${filename}" title="${title} — ARGOS 42" width="100%" height="${height}" loading="lazy" style="width:100%;border:0;display:block;"></iframe></div>`;
     navigator.clipboard.writeText(snippet).then(() => {
       const prev = btn.textContent;
       btn.textContent = '✅ Copié !';
