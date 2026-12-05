@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Traceurs GPS Animaux — ARGOS 42</title>
+  <link rel="stylesheet" href="argos-quiz.css" />
+</head>
+<body>
+
+<div class="quiz-box">
+  <div class="header-row">
+    <span class="badge">Conseils animaux • Traceurs GPS</span>
+    <span class="progress-text" id="progressText">Question 1 / 5</span>
+  </div>
+  <h2>Traceur GPS : êtes-vous prêt à bien vous équiper ?</h2>
+  <p class="subtitle">Vérifiez en 45 secondes les bons réflexes pour la sécurité de votre chien ou de votre chat.</p>
+
+  <div class="card" id="questionCard">
+    <div class="q-header">
+      <div class="q-emoji" id="qEmoji">📍</div>
+      <div class="q-title" id="qTitle"></div>
+    </div>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedbackBox"></div>
+    <div class="nav-row">
+      <button type="button" class="btn-pill" id="nextBtn" style="display:none;">Question suivante →</button>
+    </div>
+  </div>
+
+  <div class="card result-box" id="resultBox">
+    <div class="score-circle" id="scoreCircle">5/5</div>
+    <div class="result-title" id="resultTitle">Réflexes au top !</div>
+    <p class="result-desc" id="resultDesc"></p>
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <a class="btn-pill" href="https://argos42.org/traceurs-gps-pour-animaux/" target="_top" style="text-decoration: none;">Relire l'article complet</a>
+      <button type="button" class="btn-pill" id="restartBtn" style="background: var(--beige); color: var(--chocolat); border: 1.5px solid var(--caramel);">↻ Rejouer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      emoji: "📡",
+      question: "Votre chat se cache dans une cave ou un garage en zone peu couverte : que peut-il se passer avec un traceur GPS ?",
+      options: [
+        "La position peut disparaître ou être retardée faute de signal satellite ou réseau mobile",
+        "Le GPS traverse tous les murs en béton sans aucune perte de précision",
+        "Le boîtier envoie automatiquement un SMS sans aucun réseau"
+      ],
+      correct: 0,
+      explanation: "Un traceur GPS dépend à la fois des satellites et du réseau mobile : en intérieur, sous terre ou en zone blanche, la localisation peut être imprécise ou interrompue."
+    },
+    {
+      emoji: "🐱",
+      question: "Quel équipement est indispensable sur le collier d'un chat qui sort dehors ?",
+      options: [
+        "Un collier très serré pour qu'il ne puisse jamais le perdre",
+        "Un système anti-étranglement qui s'ouvre en cas d'accrochage",
+        "Un collier à décharge électrique pour limiter ses déplacements"
+      ],
+      correct: 1,
+      explanation: "Chez un chat qui grimpe ou passe dans les haies, un système anti-étranglement protège contre la strangulation, même s'il peut entraîner la perte du collier et du boîtier."
+    },
+    {
+      emoji: "🚧",
+      question: "Quelle est la principale limite d'une clôture virtuelle GPS pour un chien ?",
+      options: [
+        "Elle inflige une décharge électrique à chaque passage",
+        "Elle empêche physiquement le chien de franchir la limite",
+        "Elle prévient d'une sortie (avec une marge d'erreur), mais n'arrête pas l'animal et ne remplace ni une vraie clôture ni le rappel"
+      ],
+      correct: 2,
+      explanation: "La clôture virtuelle évite les décharges électriques d'un collier anti-fugue coercitif, mais la précision GPS varie de quelques mètres et ne stoppe pas un animal lancé."
+    },
+    {
+      emoji: "🪪",
+      question: "Si votre animal s'égare, qu'est-ce qui reste indispensable en complément du traceur GPS ?",
+      options: [
+        "Son identification (puce ou tatouage) à jour dans le fichier national I-CAD",
+        "Uniquement le nom inscrit sur le boîtier GPS",
+        "Rien de plus, le traceur suffit dans tous les cas"
+      ],
+      correct: 0,
+      explanation: "L'identification reste obligatoire et constitue le lien officiel pour être contacté si l'animal est retrouvé ou conduit en fourrière — en veillant à garder ses coordonnées à jour."
+    },
+    {
+      emoji: "🔋",
+      question: "Quel réflexe permet d'éviter une mauvaise surprise avec un traceur GPS au quotidien ?",
+      options: [
+        "Laisser le suivi en temps réel actif en permanence sans surveiller la batterie",
+        "Vérifier régulièrement la batterie, l'abonnement, la fixation (ou le harnais chez le chien) et garder sa vigilance",
+        "Ne jamais tester l'application avant une fugue"
+      ],
+      correct: 1,
+      explanation: "Le suivi en temps réel consomme davantage de batterie : un contrôle régulier de la charge, de l'attache et du bon fonctionnement reste essentiel."
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+
+  const progressText = document.getElementById("progressText");
+  const qEmoji = document.getElementById("qEmoji");
+  const qTitle = document.getElementById("qTitle");
+  const optionsBox = document.getElementById("optionsBox");
+  const feedbackBox = document.getElementById("feedbackBox");
+  const nextBtn = document.getElementById("nextBtn");
+  const questionCard = document.getElementById("questionCard");
+  const resultBox = document.getElementById("resultBox");
+  const scoreCircle = document.getElementById("scoreCircle");
+  const resultTitle = document.getElementById("resultTitle");
+  const resultDesc = document.getElementById("resultDesc");
+  const restartBtn = document.getElementById("restartBtn");
+
+  function loadQuestion() {
+    const q = questions[current];
+    progressText.textContent = `Question ${current + 1} / ${questions.length}`;
+    qEmoji.textContent = q.emoji;
+    qTitle.textContent = q.question;
+    optionsBox.innerHTML = "";
+    feedbackBox.style.display = "none";
+    nextBtn.style.display = "none";
+
+    q.options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      btn.textContent = optText;
+      btn.onclick = () => checkAnswer(idx, btn);
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selectedIdx, clickedBtn) {
+    const q = questions[current];
+    const buttons = optionsBox.querySelectorAll(".opt-btn");
+    buttons.forEach(b => b.disabled = true);
+
+    if (selectedIdx === q.correct) {
+      score++;
+      clickedBtn.classList.add("correct");
+      feedbackBox.innerHTML = `<strong>✅ Bien vu !</strong> ${q.explanation}`;
+    } else {
+      clickedBtn.classList.add("wrong");
+      buttons[q.correct].classList.add("correct");
+      feedbackBox.innerHTML = `<strong>💡 À retenir :</strong> ${q.explanation}`;
+    }
+
+    feedbackBox.style.display = "block";
+    nextBtn.textContent = current < questions.length - 1 ? "Question suivante →" : "Voir mon résultat 🏆";
+    nextBtn.style.display = "inline-block";
+  }
+
+  nextBtn.onclick = () => {
+    current++;
+    if (current < questions.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  };
+
+  function showResult() {
+    questionCard.style.display = "none";
+    progressText.textContent = "Terminé !";
+    resultBox.style.display = "block";
+    scoreCircle.textContent = `${score} / ${questions.length}`;
+
+    if (score === questions.length) {
+      resultTitle.textContent = "Réflexes au top !";
+      resultDesc.textContent = "Vous avez une vision claire des atouts et des limites des traceurs GPS, tout en gardant la sécurité et l'identification de votre animal au centre.";
+    } else if (score >= 3) {
+      resultTitle.textContent = "Bonne base, quelques nuances à affiner !";
+      resultDesc.textContent = "Vous maîtrisez l'essentiel. Parcourez les points clés de l'article d'ARGOS 42 pour choisir votre équipement en toute sérénité.";
+    } else {
+      resultTitle.textContent = "Le bon moment pour faire le point !";
+      resultDesc.textContent = "Avant d'acheter un traceur ou un abonnement, prenez quelques minutes pour lire les conseils pratiques d'ARGOS 42 sur la sécurité et les limites du GPS.";
+    }
+  }
+
+  restartBtn.onclick = () => {
+    current = 0;
+    score = 0;
+    resultBox.style.display = "none";
+    questionCard.style.display = "block";
+    loadQuestion();
+  };
+
+  loadQuestion();
+</script>
+</body>
+</html>
