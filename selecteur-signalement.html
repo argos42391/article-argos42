@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réflexe signalement maltraitance animale — ARGOS 42</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --caramel: #a4470e;
+      --caramel-dark: #823608;
+      --beige: #e2d6c5;
+      --discret: #f7f4f2;
+      --chocolat: #372612;
+      --chocolat-soft: #6b533b;
+      --urgence-bg: #fff3f0;
+      --urgence-border: #c62828;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: transparent;
+      color: var(--chocolat);
+      line-height: 1.5;
+      padding: 8px;
+    }
+
+    .box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--discret);
+      border: 2px solid var(--caramel);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(55, 38, 18, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--beige);
+      color: var(--caramel);
+      border: 1px solid var(--caramel);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 1.75rem;
+      font-weight: 400;
+      color: var(--caramel);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.94rem;
+      color: var(--chocolat-soft);
+      margin-bottom: 18px;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .choices { grid-template-columns: 1fr; }
+      .box { padding: 18px; }
+      h2 { font-size: 1.5rem; }
+    }
+
+    .choice-btn {
+      background: #ffffff;
+      color: var(--chocolat);
+      border: 1.5px solid var(--beige);
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Roboto', sans-serif;
+      transition: all 0.15s;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--caramel);
+      background: #fdf6ef;
+    }
+
+    .choice-btn.active {
+      border-color: var(--caramel);
+      background: var(--beige);
+      box-shadow: 0 0 0 2px rgba(164, 71, 14, 0.18);
+    }
+
+    .choice-emoji { font-size: 1.35rem; display: block; margin-bottom: 4px; }
+    .choice-label { font-weight: 700; font-size: 0.92rem; display: block; }
+    .choice-hint { font-size: 0.8rem; color: var(--chocolat-soft); display: block; margin-top: 2px; }
+
+    .panel {
+      background: #ffffff;
+      border: 1.5px solid var(--beige);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .panel.urgence {
+      background: var(--urgence-bg);
+      border-color: var(--urgence-border);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--chocolat);
+    }
+
+    .panel ul {
+      padding-left: 18px;
+      margin: 10px 0 14px;
+    }
+
+    .panel li {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-link {
+      display: inline-block;
+      background: var(--caramel);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 18px;
+      border-radius: 50px;
+      transition: background 0.15s;
+    }
+
+    .btn-link:hover { background: var(--caramel-dark); }
+
+    .btn-secondary {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--caramel);
+      border: 1.5px solid var(--caramel);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 16px;
+      border-radius: 50px;
+    }
+
+    .btn-secondary:hover { background: var(--beige); }
+
+    .newsletter-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--beige);
+    }
+
+    .newsletter-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-row input[type="email"] {
+      flex: 1 1 210px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--beige);
+      border-radius: 50px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.9rem;
+      color: var(--chocolat);
+    }
+
+    .btn-pill {
+      cursor: pointer;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 20px;
+      background: var(--caramel);
+      color: #ffffff;
+    }
+
+    .btn-pill:hover { background: var(--caramel-dark); }
+
+    .optin-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--chocolat-soft);
+    }
+
+    .optin-line input { margin-top: 2px; accent-color: var(--caramel); }
+
+    .msg-status {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--caramel-dark);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <span class="badge">Réflexe rapide • Signalement</span>
+  <h2>Quelle est la situation à signaler ?</h2>
+  <p class="subtitle">Sélectionnez un cas pour afficher le bon canal et les actions utiles.</p>
+
+  <div class="choices" role="tablist" aria-label="Types de situation">
+    <button type="button" class="choice-btn active" data-case="urgence">
+      <span class="choice-emoji">🚨</span>
+      <span class="choice-label">Danger immédiat</span>
+      <span class="choice-hint">Urgence vitale ou agression en cours</span>
+    </button>
+    <button type="button" class="choice-btn" data-case="non-urgent">
+      <span class="choice-emoji">📞</span>
+      <span class="choice-label">Négligence / mauvais traitements</span>
+      <span class="choice-hint">Pas d'urgence vitale immédiate</span>
+    </button>
+    <button type="button" class="choice-btn" data-case="ligne">
+      <span class="choice-emoji">💻</span>
+      <span class="choice-label">Contenu en ligne</span>
+      <span class="choice-hint">Réseaux sociaux ou site internet</span>
+    </button>
+  </div>
+
+  <div class="panel urgence" id="panel"></div>
+
+  <div class="newsletter-box">
+    <div class="newsletter-title">Recevoir nos actualités et fiches pratiques ARGOS 42 (facultatif)</div>
+    <form id="mini-brevo-form">
+      <div class="form-row">
+        <input type="email" id="nl-email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail">
+        <button type="submit" class="btn-pill">S'inscrire</button>
+      </div>
+      <label class="optin-line">
+        <input type="checkbox" id="nl-optin">
+        <span>J'accepte de recevoir les informations et actualités d'<strong>ARGOS 42</strong> via Brevo (désinscription possible à tout moment).</span>
+      </label>
+      <div class="msg-status" id="nl-msg"></div>
+    </form>
+  </div>
+</div>
+
+<iframe name="brevo-frame-signalement" style="display:none;" title="Inscription newsletter"></iframe>
+<form id="brevo-post-form" action="https://515fee98.sibforms.com/serve/MUIFAG9fso3dcm06c6ZTZjQkRyM7J0QTezWvBGu7p9c8uFHJOUfoS8AvxYtE3oFP2cr6AtdEqqz4Nj5YtDhIH5AppQ4S2knxVcfHcMDI4SbNfqgqnX_07s2UAMJoYIOUZazdClQAAbsYdXQ5Lt4XIC0QDfR71d59kfiensJmQVUQLTfTrPDNaoXdnGuaS0Sd-Fcn5UOsxhyfia4j" method="POST" target="brevo-frame-signalement" style="display:none;">
+  <input type="email" name="EMAIL" id="post-email">
+  <input type="checkbox" name="OPT_IN" id="post-optin" value="1">
+  <input type="text" name="email_address_check" value="">
+  <input type="hidden" name="locale" value="fr">
+  <input type="hidden" name="html_type" value="simple">
+</form>
+
+<script>
+  const casesData = {
+    urgence: {
+      urgentClass: true,
+      title: "🚨 Animal en danger immédiat : appelez le 17",
+      points: [
+        "Contactez immédiatement la police ou la gendarmerie au <strong>17</strong>.",
+        "Notez le lieu précis, l'heure et ce que vous constatez.",
+        "Ne prenez aucun risque physique pour vous-même."
+      ],
+      primaryText: "Soutenir ARGOS 42",
+      primaryHref: "https://argos42.org/soutenez-lassociation-argos-42/#formulaire-don",
+      secondaryText: "Voir nos pétitions",
+      secondaryHref: "https://argos42.org/petitions-animaux/"
+    },
+    "non-urgent": {
+      urgentClass: false,
+      title: "📞 Pas d'urgence vitale : appelez le 3677",
+      points: [
+        "Appelez le <strong>3677</strong> (numéro national dédié aux signalements de maltraitance animale).",
+        "Réunissez des éléments précis : lieu, date, photos ou vidéos, témoignages.",
+        "Vous pouvez aussi consulter la démarche officielle sur Service-Public.fr."
+      ],
+      primaryText: "Démarche Service-Public.fr",
+      primaryHref: "https://www.service-public.gouv.fr/particuliers/vosdroits/R66150",
+      secondaryText: "Soutenir ARGOS 42",
+      secondaryHref: "https://argos42.org/soutenez-lassociation-argos-42/#formulaire-don"
+    },
+    ligne: {
+      urgentClass: false,
+      title: "💻 Violence ou maltraitance vue en ligne : utilisez Pharos",
+      points: [
+        "Signalez le contenu sur la plateforme officielle <strong>Pharos</strong>.",
+        "Conservez l'URL, la date et une capture d'écran si possible sans vous exposer.",
+        "Rappelez-vous qu'ARGOS 42 ne traite pas les signalements individuels : orientez-vous vers les canaux officiels."
+      ],
+      primaryText: "Ouvrir Pharos",
+      primaryHref: "https://internet-signalement.gouv.fr/etape/contenu",
+      secondaryText: "Voir nos pétitions",
+      secondaryHref: "https://argos42.org/petitions-animaux/"
+    }
+  };
+
+  const panel = document.getElementById('panel');
+  const buttons = document.querySelectorAll('.choice-btn');
+
+  function renderCase(key) {
+    const data = casesData[key];
+    panel.className = data.urgentClass ? 'panel urgence' : 'panel';
+    panel.innerHTML = `
+      <div class="panel-title">${data.title}</div>
+      <ul>${data.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      <div class="btn-row">
+        <a class="btn-link" href="${data.primaryHref}" target="_top" rel="noopener noreferrer">${data.primaryText} →</a>
+        <a class="btn-secondary" href="${data.secondaryHref}" target="_top" rel="noopener noreferrer">${data.secondaryText}</a>
+      </div>
+    `;
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCase(btn.dataset.case);
+    });
+  });
+
+  renderCase('urgence');
+
+  document.getElementById('mini-brevo-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('nl-email').value.trim();
+    const optin = document.getElementById('nl-optin').checked;
+    const msg = document.getElementById('nl-msg');
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.style.display = 'block';
+      msg.textContent = "Merci d'indiquer une adresse e-mail valide.";
+      return;
+    }
+    if (!optin) {
+      msg.style.display = 'block';
+      msg.textContent = "Merci de cocher la case d'accord pour recevoir nos actualités.";
+      return;
+    }
+
+    document.getElementById('post-email').value = email;
+    document.getElementById('post-optin').checked = true;
+    document.getElementById('brevo-post-form').submit();
+
+    msg.style.display = 'block';
+    msg.textContent = "Merci, votre demande d'inscription a bien été envoyée.";
+    document.getElementById('nl-email').value = '';
+  });
+</script>
+</body>
+</html>
