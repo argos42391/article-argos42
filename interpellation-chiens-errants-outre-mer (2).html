@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chiens errants en outre-mer : que recouvre le mot « prélèvement » ? | ARGOS 42</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --argos-brown: #9c4200;
+      --argos-brown-dark: #7a3300;
+      --argos-brown-soft: rgba(156, 66, 0, 0.1);
+      --argos-sand: #e5d7c3;
+      --argos-cream: #faf7f2;
+      --surface: #ffffff;
+      --surface-warm: #f6efe6;
+      --text-dark: #2c241e;
+      --text-muted: #5c5046;
+      --border: #d6c7b2;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--argos-cream);
+      color: var(--text-dark);
+      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      padding: 20px 12px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(44, 36, 30, 0.08);
+      border: 1px solid var(--argos-sand);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #ede0ce 0%, var(--argos-sand) 100%);
+      border-bottom: 3px solid var(--argos-brown);
+      padding: 30px 24px 26px 24px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--argos-brown);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin: 0 0 12px 0;
+      line-height: 1.25;
+    }
+
+    .hero-subtitle {
+      margin: 0 auto;
+      max-width: 560px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 22px 18px; }
+      .hero h1 { font-size: 1.35rem; }
+    }
+
+    .content {
+      padding: 28px 26px;
+    }
+
+    @media (max-width: 600px) {
+      .content { padding: 22px 18px; }
+    }
+
+    fieldset {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .step-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--argos-brown);
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      background: var(--argos-brown);
+      color: #ffffff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text-dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--argos-brown);
+      box-shadow: 0 0 0 3px rgba(156, 66, 0, 0.14);
+    }
+
+    .message-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-reset {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-reset:hover {
+      background: var(--argos-sand);
+      color: var(--text-dark);
+    }
+
+    textarea {
+      min-height: 320px;
+      line-height: 1.55;
+      background: var(--argos-cream);
+      resize: vertical;
+    }
+
+    .optin-box {
+      background: var(--surface-warm);
+      border: 1.5px solid var(--argos-sand);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 20px 0 18px 0;
+    }
+
+    .optin-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .optin-row input {
+      margin-top: 3px;
+      transform: scale(1.2);
+      accent-color: var(--argos-brown);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .optin-row label {
+      font-weight: 400;
+      font-size: 0.9rem;
+      margin: 0;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .rgpd-notice {
+      margin: 10px 0 0 0;
+      padding-top: 8px;
+      border-top: 1px solid rgba(156, 66, 0, 0.15);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .rgpd-notice a {
+      color: var(--argos-brown);
+      text-decoration: underline;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--argos-brown);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background: var(--argos-brown-dark);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .btn-copy {
+      width: 100%;
+      background: var(--surface);
+      color: var(--argos-brown);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1.5px solid var(--argos-brown);
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-copy:hover {
+      background: #fdf6ef;
+    }
+
+    .recipients-info {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 12px;
+      margin-bottom: 0;
+      line-height: 1.45;
+    }
+
+    #feedback-box {
+      display: none;
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: 10px;
+      background: #fdf6ef;
+      border: 1.5px solid var(--argos-brown);
+      color: var(--text-dark);
+      font-size: 0.92rem;
+    }
+
+    #feedback-box a {
+      color: var(--argos-brown);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header class="hero">
+    <span class="hero-tag">🐾 Mobilisation · Chiens errants en outre-mer</span>
+    <h1>Chiens errants en outre-mer : que recouvre le mot « prélèvement » ?</h1>
+    <p class="hero-subtitle">
+      Interpellez la Présidence de la République en deux minutes pour demander des réponses claires et des solutions durables.
+    </p>
+  </header>
+
+  <main class="content">
+    <form id="interpellation-form" novalidate>
+      <fieldset>
+        <legend class="step-title"><span class="step-badge">1</span> Vos coordonnées (pour signer le courrier)</legend>
+
+        <div class="row">
+          <div>
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" name="prenom" required placeholder="Ex. Camille" autocomplete="given-name">
+          </div>
+          <div>
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" name="nom" required placeholder="Ex. Martin" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="row" style="grid-template-columns: 1fr;">
+          <div>
+            <label for="email">Votre e-mail *</label>
+            <input type="email" id="email" name="email" required placeholder="camille@exemple.fr" autocomplete="email">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="message-box-header">
+        <label for="corps-message" class="step-title" style="margin:0;">
+          <span class="step-badge">2</span> Votre message (modifiable)
+        </label>
+        <button type="button" class="btn-reset" id="reset-text">↺ Rétablir le texte d'origine</button>
+      </div>
+      <textarea id="corps-message" name="corps-message" required aria-label="Texte du courrier d'interpellation"></textarea>
+
+      <div class="optin-box">
+        <div class="optin-row">
+          <input type="checkbox" id="optin-brevo" name="optin-brevo">
+          <label for="optin-brevo">
+            J'accepte de recevoir par e-mail les actualités d'<strong>ARGOS 42</strong> et le suivi de cette mobilisation (facultatif).
+          </label>
+        </div>
+        <p class="rgpd-notice">
+          <strong>Protection des données (RGPD) :</strong> Vos coordonnées servent à signer votre courrier. Si vous cochez la case ci-dessus, elles sont transmises à <strong>ARGOS 42</strong> via Brevo pour l'envoi de notre lettre d'information. Vous pouvez retirer votre consentement à tout moment via le lien de désinscription présent dans nos messages. <a id="link-rgpd" href="https://argos42.org/l-association-argos-42-missions-valeurs/politique-de-confidentialite/" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a>.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">✉️ Envoyer mon e-mail d'interpellation</button>
+        <button type="button" class="btn-copy" id="copy-btn">📋 Webmail ? Copier le texte et les destinataires</button>
+      </div>
+
+      <p class="recipients-info">
+        Destinataires : <strong>organisationpresse@elysee.fr</strong>, <strong>secretariat.presse@elysee.fr</strong>, <strong>courrier.president@elysee.fr</strong>
+      </p>
+    </form>
+
+    <div id="feedback-box" role="status" aria-live="polite"></div>
+  </main>
+</div>
+
+<iframe name="brevo-target" id="brevo-target" style="display:none;" title="Envoi newsletter"></iframe>
+<form id="brevo-hidden-form" action="https://515fee98.sibforms.com/serve/MUIFAIw6dIpsu50hOEsgdJNeNknvYRIDy4uRMIvaW6CycTZYKuPOAMUq1VJn0XEawujbFqWp-zRkGgzydV0-ONCzc23h3g3M9xct62EFeSyNj-LX7fz6FVJVKg4SVVED6TkfezR1ZZe6W-1D7vw2Tt8-N70p361OW46dz9H4gsTzLMeYuGAVXs-54lb3Hpe3kfx2Vo6Z132neUpp" method="POST" target="brevo-target" style="display:none;">
+  <input type="text" name="PRENOM" id="brevo-prenom">
+  <input type="text" name="NOM" id="brevo-nom">
+  <input type="email" name="EMAIL" id="brevo-email">
+  <input type="checkbox" name="OPT_IN" id="brevo-optin" value="1">
+  <input type="text" name="email_address_check" value="">
+  <input type="hidden" name="locale" value="fr">
+  <input type="hidden" name="html_type" value="simple">
+</form>
+
+<script>
+  const LIEN_CONFIDENTIALITE = "https://argos42.org/l-association-argos-42-missions-valeurs/politique-de-confidentialite/";
+  const DESTINATAIRES = "organisationpresse@elysee.fr,secretariat.presse@elysee.fr,courrier.president@elysee.fr";
+  const CCI_ARGOS = "ael@association-argos42.com";
+  const SUJET_EMAIL = "Chiens errants en outre-mer : que recouvre le mot « prélèvement » ?";
+
+  document.getElementById('link-rgpd').href = LIEN_CONFIDENTIALITE;
+
+  // --- TEXTE ET SIGNATURE EN DIRECT ---
+  const corpsBase = `Monsieur le Président de la République,
+
+Le 11 décembre, en Martinique, vous avez annoncé vouloir « adapter le droit » pour mettre en place un « système de prélèvement » des chiens errants, en précisant qu'ils ne sont pas une espèce à protéger. Je vous écris pour vous poser une question directe : s'agit-il d'abattre des chiens ?
+
+Un chien n'est pas un gibier. Le code civil le reconnaît comme un être vivant doué de sensibilité, et à la chasse, « prélever » un animal veut dire le tuer. Si vous avez en tête autre chose que l'abattage, je vous demande de le dire clairement.
+
+La loi permet déjà de capturer un chien dangereux, de le faire examiner par un vétérinaire puis de l'euthanasier si nécessaire. Le Parlement a écarté l'abattage des chiens errants outre-mer le 16 juillet. Surtout, les sénateurs qui le défendaient écrivaient eux-mêmes que 3 000 à 4 000 chiens sont euthanasiés chaque année en Martinique depuis 2021 « sans enrayer la progression du phénomène ». Tuer ne règle pas le problème.
+
+Les pertes des éleveurs sont réelles et elles méritent une vraie réponse. Cette réponse existe : stérilisation et identification financées par l'État, équipes de capture professionnelles après chaque attaque, et concertation avec les associations, les vétérinaires, les élus et les éleveurs des territoires avant tout texte. Vingt-neuf associations de Guadeloupe, de Guyane, de Martinique, de Mayotte et de La Réunion le demandent aussi.
+
+Je vous demande donc de renoncer publiquement à tout régime d'abattage des chiens errants et d'engager un plan de stérilisation et d'identification à la hauteur du problème.
+
+Je vous prie d'agréer, Monsieur le Président de la République, l'expression de ma haute considération.`;
+
+  const inputPrenom = document.getElementById('prenom');
+  const inputNom = document.getElementById('nom');
+  const inputEmail = document.getElementById('email');
+  const inputOptin = document.getElementById('optin-brevo');
+  const textarea = document.getElementById('corps-message');
+  const feedbackBox = document.getElementById('feedback-box');
+
+  function afficherFeedback(html) {
+    feedbackBox.style.display = 'block';
+    feedbackBox.innerHTML = html;
+    feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function genererSignature() {
+    const p = inputPrenom.value.trim();
+    const n = inputNom.value.trim();
+    if (!p && !n) return "";
+    return `
+
+${[p, n].filter(Boolean).join(' ')}`;
+  }
+
+  let derniereSignature = "";
+
+  function initialiserTexte() {
+    derniereSignature = genererSignature();
+    textarea.value = corpsBase + derniereSignature;
+  }
+
+  function mettreAJourSignatureEnDirect() {
+    const nouvelleSignature = genererSignature();
+    if (derniereSignature && textarea.value.endsWith(derniereSignature)) {
+      textarea.value = textarea.value.slice(0, -derniereSignature.length) + nouvelleSignature;
+    } else if (!derniereSignature && nouvelleSignature) {
+      textarea.value = textarea.value.trimEnd() + nouvelleSignature;
+    }
+    derniereSignature = nouvelleSignature;
+  }
+
+  initialiserTexte();
+  [inputPrenom, inputNom].forEach(el => {
+    el.addEventListener('input', mettreAJourSignatureEnDirect);
+  });
+  document.getElementById('reset-text').addEventListener('click', initialiserTexte);
+
+  function validerFormulaire() {
+    const prenom = inputPrenom.value.trim();
+    const nom = inputNom.value.trim();
+    const email = inputEmail.value.trim();
+    const message = textarea.value.trim();
+
+    if (!prenom || !nom || !email || !message) {
+      afficherFeedback(`<strong>⚠️ Champs requis :</strong> merci de renseigner votre prénom, votre nom et votre e-mail avant de poursuivre.`);
+      return false;
+    }
+
+    const emailValide = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!emailValide) {
+      afficherFeedback(`<strong>⚠️ Adresse e-mail invalide :</strong> merci de vérifier votre adresse e-mail.`);
+      inputEmail.focus();
+      return false;
+    }
+
+    return true;
+  }
+
+  // --- INSCRIPTION BREVO ---
+  function inscrireBrevoSiCoche() {
+    const optin = inputOptin.checked;
+    const email = inputEmail.value.trim();
+    const prenom = inputPrenom.value.trim();
+    const nom = inputNom.value.trim();
+
+    if (!optin || !email) return false;
+
+    document.getElementById('brevo-prenom').value = prenom;
+    document.getElementById('brevo-nom').value = nom;
+    document.getElementById('brevo-email').value = email;
+    document.getElementById('brevo-optin').checked = true;
+    document.getElementById('brevo-hidden-form').submit();
+
+    return true;
+  }
+
+  function construireMailto(corpsFinal) {
+    const params = [];
+    if (CCI_ARGOS) params.push(`bcc=${encodeURIComponent(CCI_ARGOS)}`);
+    if (SUJET_EMAIL) params.push(`subject=${encodeURIComponent(SUJET_EMAIL)}`);
+    if (corpsFinal) params.push(`body=${encodeURIComponent(corpsFinal)}`);
+    const query = params.length ? `?${params.join('&')}` : '';
+    return `mailto:${DESTINATAIRES}${query}`;
+  }
+
+  // --- ENVOI E-MAIL ---
+  document.getElementById('interpellation-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validerFormulaire()) return;
+
+    const brevoLance = inscrireBrevoSiCoche();
+
+    const prenom = inputPrenom.value.trim();
+    const corpsFinal = textarea.value.trim();
+    const noteBrevo = brevoLance
+      ? ` Votre demande d'inscription à la newsletter a également été transmise.`
+      : ``;
+
+    afficherFeedback(`<strong>🐾 Merci ${prenom} !</strong>${noteBrevo} Votre messagerie va s'ouvrir avec votre courrier prêt à être envoyé. Si rien ne s'ouvre (webmail), cliquez sur <em>« Webmail ? Copier le texte et les destinataires »</em>.`);
+
+    const mailtoUrl = construireMailto(corpsFinal);
+
+    setTimeout(() => {
+      window.location.href = mailtoUrl;
+    }, brevoLance ? 180 : 0);
+  });
+
+  // --- COPIER DANS LE PRESSE-PAPIERS ---
+  document.getElementById('copy-btn').addEventListener('click', function() {
+    if (!validerFormulaire()) return;
+
+    const brevoLance = inscrireBrevoSiCoche();
+
+    const noteBrevo = brevoLance
+      ? ` Votre demande d'inscription à la newsletter a également été transmise.`
+      : ``;
+
+    const aCopier = `À : ${DESTINATAIRES}
+CCI : ${CCI_ARGOS}
+Objet : ${SUJET_EMAIL}
+
+${textarea.value.trim()}`;
+
+    navigator.clipboard.writeText(aCopier).then(() => {
+      afficherFeedback(`<strong>📋 Texte et destinataires copiés !</strong>${noteBrevo} Ouvrez votre webmail (Gmail, Orange, Yahoo, Outlook…), créez un nouveau message et collez le contenu (Ctrl+V ou Cmd+V).`);
+    }).catch(() => {
+      afficherFeedback(`<strong>ℹ️ Copiez manuellement le texte ci-dessus</strong>${noteBrevo} et envoyez-le à : <code>${DESTINATAIRES}</code>.`);
+    });
+  });
+</script>
+
+</body>
+</html>
